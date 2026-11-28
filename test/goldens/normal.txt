@@ -1,0 +1,25 @@
+CNPJ: 12.345.678/0001-95 EMPRESA EXEMPLO LTDA
+RUA DAS FLORES, 100  CENTRO CIDADE EXEMPLO-RS 90000-000
+Fone:(51) 3333-4444 I.E.:123/4567890
+Documento Auxiliar da Nota Fiscal de Consumidor Eletronica
+#   Codigo   Descricao   Qtde   Un    Valor unit.    Valor total
+001 1001 CANETA AZUL                            2 UN X 1,50 3,00
+002 1002 CADERNO 10X1                         1 UN X 12,90 12,90
+Qtde. total de itens                                         002
+Valor total R$             15,90
+FORMA DE PAGAMENTO                                 VALOR PAGO R$
+Dinheiro                                                   20,00
+Troco R$                                                    4,10
+Consulte pela Chave de Acesso em
+http://www.exemplo.invalid/consulta
+43261112345678000195650010000001231123456782
+CONSUMIDOR NAO IDENTIFICADO
+NFC-e n  000000123 Serie 001 27/11/2026 14:30:00
+Protocolo de Autorizacao: 143260000000123
+Data de Autorizacao 27/11/2026 14:30:15
+[QR Code]
+Volte sempre.
+Tributos Incidentes Lei Federal 12.741/12 - Total R$ 1,97 
+Federal R$ 1,12 Estadual R$ 0,85 Municipal R$ 0,00
+Fonte: IBPT 2026.1  Aplicativo: Rednaxel 0.9.3
+Loja: 0001 - Operador(a): 1 - Caixa Exemplo
