@@ -1,3 +1,8 @@
+## Unreleased
+
+- No DANFCe, `;` e `|` no `infCpl` (e no demais texto adicional) passam a quebrar a linha, como o ACBr, preservando o espaçamento do comprovante TEF.
+- O DANFCe não imprime `<obsCont>` por padrão (observações internas como RNXABERTURA). A opção `imprimirObsCont` liga essa impressão se precisar.
+
 ## 0.2.0 2026-11-27
 
 - SDK mínimo passou a ser Dart 3

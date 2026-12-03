@@ -34,6 +34,7 @@ class DanfceOpcoes {
     this.viaConsumidor = true,
     this.urlConsulta,
     this.icmsDesoneradoComoDesconto = false,
+    this.imprimirObsCont = false,
   });
 
   /// Target printer: columns, QR mode and cut.
@@ -77,6 +78,10 @@ class DanfceOpcoes {
 
   /// When true, vICMSDeson is added to the printed discount.
   final bool icmsDesoneradoComoDesconto;
+
+  /// When true, prints `<obsCont>` (internal notes such as RNXABERTURA).
+  /// Off by default: they stay in the XML only.
+  final bool imprimirObsCont;
 
   int get colunasNormal => perfil.colunasNormal;
   bool get condensado => perfil.condensado;

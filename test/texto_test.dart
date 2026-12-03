@@ -36,4 +36,20 @@ void main() {
     expect(formatarQuantidade('2.0000'), '2');
     expect(formatarQuantidade('1.5'), '1,50');
   });
+
+  test('quebrasLinhaInfAdic troca ; e | por quebra e preserva o espaçamento',
+      () {
+    const bruto =
+        '.....S.O.F.T.W.A.R.E.E.X.P.R.E.S.S....;SI                              Rede 5;MU               Codigo transacao: 200|Linha com pipe';
+    final texto = quebrasLinhaInfAdic(bruto);
+    expect(texto.split('\n'), [
+      '.....S.O.F.T.W.A.R.E.E.X.P.R.E.S.S....',
+      'SI                              Rede 5',
+      'MU               Codigo transacao: 200',
+      'Linha com pipe',
+    ]);
+    expect(texto.contains(';'), isFalse);
+    expect(quebrasLinhaInfAdic(''), '');
+    expect(quebrasLinhaInfAdic('Volte sempre.'), 'Volte sempre.');
+  });
 }

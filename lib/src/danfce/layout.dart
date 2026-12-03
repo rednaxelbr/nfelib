@@ -428,7 +428,7 @@ void _identificacao(_Buf b, DanfceNfce nota) {
 void _mensagemFiscal(_Buf b, DanfceNfce nota) {
   final fisco = nota.infAdFisco?.trim();
   if (fisco != null && fisco.isNotEmpty) {
-    b.linha(fisco.replaceAll('|', '\n'), quebrar: true);
+    b.linha(quebrasLinhaInfAdic(fisco), quebrar: true);
   }
   final msg = nota.xMsg?.trim();
   if (msg != null && msg.isNotEmpty) {
@@ -442,13 +442,15 @@ void _qr(_Buf b, DanfceNfce nota) {
 }
 
 void _complementares(_Buf b, DanfceNfce nota) {
-  for (final obs in nota.obsCont) {
-    final linha = '${obs.xCampo}: ${obs.xTexto}'.replaceAll('|', '\n');
-    b.linha(linha, quebrar: true);
+  if (b.opt.imprimirObsCont) {
+    for (final obs in nota.obsCont) {
+      final linha = quebrasLinhaInfAdic('${obs.xCampo}: ${obs.xTexto}');
+      b.linha(linha, quebrar: true);
+    }
   }
   final cpl = nota.infCpl?.trim();
   if (cpl != null && cpl.isNotEmpty) {
-    b.linha(cpl.replaceAll('|', '\n'), quebrar: true);
+    b.linha(quebrasLinhaInfAdic(cpl), quebrar: true);
   }
   final ent = nota.entrega;
   if (ent != null) {

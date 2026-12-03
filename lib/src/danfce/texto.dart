@@ -118,6 +118,17 @@ String centralizar(String texto, int largura, [String caractere = ' ']) {
   return preencherDireita(caractere * esquerda + texto, largura, caractere);
 }
 
+/// Converte os marcadores de quebra do ACBr no texto adicional da NFC-e
+/// (`infCpl`, `infAdFisco`, `obsCont`) em quebras de linha reais.
+///
+/// O Pascal configura `QuebradeLinha` como `|` (padrão do ACBr). O rnxemit
+/// (e o ACBr ao gravar o comprovante TEF) troca `\n` por `;`. Os dois
+/// entram como quebra; o espaçamento do texto é preservado.
+String quebrasLinhaInfAdic(String texto) {
+  if (texto.isEmpty) return texto;
+  return texto.replaceAll('|', '\n').replaceAll(';', '\n');
+}
+
 /// Word-wraps [texto] at [colunas]. Existing line breaks are kept.
 /// A word longer than [colunas] is split mid-word. The break character
 /// at the wrap point is consumed and does not appear at the start of

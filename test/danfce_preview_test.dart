@@ -91,4 +91,55 @@ void main() {
     expect(linhas.join('\n'), contains('CONSUMIDOR EXEMPLO'));
     expect(linhas.join('\n'), contains('Cartao de Credito Visa'));
   });
+
+  test('infCpl trata ; e | como quebra de linha e preserva o espaçamento', () {
+    const comprovante =
+        '.....S.O.F.T.W.A.R.E.E.X.P.R.E.S.S....;SI                              Rede 5;MU               Codigo transacao: 200|Linha com pipe';
+    final xml = _xml('normal').replaceFirst(
+      '<infCpl>Volte sempre.</infCpl>',
+      '<infCpl>$comprovante</infCpl>',
+    );
+    final linhas = previewDanfce(montarDanfce(DanfceNfce.fromXml(xml), opcoes));
+    expect(linhas, contains('.....S.O.F.T.W.A.R.E.E.X.P.R.E.S.S....'));
+    expect(linhas, contains('SI                              Rede 5'));
+    expect(linhas, contains('MU               Codigo transacao: 200'));
+    expect(linhas, contains('Linha com pipe'));
+    expect(
+      linhas.where((l) =>
+          l.contains(';SI') || l.contains(';MU') || l.contains('|Linha')),
+      isEmpty,
+    );
+  });
+
+  String xmlComObsCont() => _xml('normal').replaceFirst(
+        '      <infCpl>Volte sempre.</infCpl>',
+        '      <obsCont xCampo="RNXABERTURA"><xTexto>42</xTexto></obsCont>\n'
+            '      <obsCont xCampo="RNXSITEFMOD"><xTexto>0200.0</xTexto></obsCont>\n'
+            '      <infCpl>Volte sempre.</infCpl>',
+      );
+
+  test('obsCont interno não é impresso por padrão', () {
+    final linhas = previewDanfce(
+        montarDanfce(DanfceNfce.fromXml(xmlComObsCont()), opcoes));
+    expect(linhas.join('\n'), isNot(contains('RNXABERTURA')));
+    expect(linhas.join('\n'), isNot(contains('RNXSITEFMOD')));
+    expect(linhas.join('\n'), isNot(contains('0200.0')));
+    expect(linhas, contains('Volte sempre.'));
+  });
+
+  test('obsCont é impresso quando imprimirObsCont é true', () {
+    const comObs = DanfceOpcoes(
+      sistema: 'Fonte: IBPT 2026.1  Aplicativo: Rednaxel 0.9.3',
+      site: 'Loja: 0001 - Operador(a): 1 - Caixa Exemplo',
+      vTribFed: 112,
+      vTribEst: 85,
+      vTribMun: 0,
+      imprimirObsCont: true,
+    );
+    final linhas = previewDanfce(
+        montarDanfce(DanfceNfce.fromXml(xmlComObsCont()), comObs));
+    expect(linhas, contains('RNXABERTURA: 42'));
+    expect(linhas, contains('RNXSITEFMOD: 0200.0'));
+    expect(linhas, contains('Volte sempre.'));
+  });
 }
