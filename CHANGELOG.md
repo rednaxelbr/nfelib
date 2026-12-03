@@ -1,4 +1,4 @@
-## Unreleased
+## 0.2.1 2026-12-03
 
 - No DANFCe, `;` e `|` no `infCpl` (e no demais texto adicional) passam a quebrar a linha, como o ACBr, preservando o espaçamento do comprovante TEF.
 - O DANFCe não imprime `<obsCont>` por padrão (observações internas como RNXABERTURA). A opção `imprimirObsCont` liga essa impressão se precisar.
